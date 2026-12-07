@@ -27,3 +27,4 @@ body{font-size:15px;color:#171b18}.workspace-label,.breadcrumb,.side-caption,.me
 .table-wrap{max-height:380px;overflow:auto}.table-wrap thead th{position:sticky;top:0;z-index:2}@media(max-width:700px){.table-wrap{max-height:320px}}
 
 .source-attachments-final{font:12px/1.85 Arial,sans-serif;text-align:justify;margin:16px 0;font-weight:600}@media print{.source-attachments-final{font:15px/1.5 Arial,sans-serif!important;margin:8px 0!important}}
+.previous-month-list{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;align-items:end}.previous-month-field{grid-column:1}.remove-previous-month{align-self:center;color:#333;border:1px solid #aaa}.add-previous-month{justify-self:start;margin:0 0 8px}.previous-month-list .input-wrap{min-height:38px}
