@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f4">
+  <title>PPE memo · Memorándums</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;450;500;550;600;650;700&family=Manrope:wght@400;500;600;650;700;750&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="ppe-memo-plantilla-docx.js" defer></script>
+  <script src="ppe-memo-plantilla-dos-meses-docx.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="PPE memo, inicio">
+      <span class="brand-mark"><i data-lucide="file-text"></i></span><span class="brand-name">PPE <span>memo</span></span>
+    </a>
+    <div class="topbar-right"><span class="workspace-label"><span class="status-dot"></span> ESPACIO DE TRABAJO</span></div>
+  </header>
+
+  <main class="app-shell" id="inicio">
+    <aside class="sidebar">
+      <div class="side-caption">ESPACIO DE TRABAJO</div>
+      <button class="nav-item active" type="button"><i data-lucide="layout-dashboard"></i><span>Documentos</span></button>
+      <button class="nav-item" id="templatesNav" type="button"><i data-lucide="files"></i><span>Plantillas</span></button>
+      <button class="nav-item" id="historyNav" type="button"><i data-lucide="history"></i><span>Historial</span></button>
+      <div class="side-rule"></div>
+      <div class="side-caption">GESTIÓN</div>
+      <button class="nav-item" id="settingsNav" type="button"><i data-lucide="settings-2"></i><span>Configuración</span></button>
+    </aside>
+
+    <section class="main-content">
+      <div class="page-heading"><div><div class="breadcrumb">ESPACIO DE TRABAJO <span>/</span> DOCUMENTOS</div><h1>Documentos</h1><p>Administra tus plantillas y documentos.</p></div><button class="button button-primary" id="newDocument"><i data-lucide="plus"></i> Nuevo documento</button></div>
+
+      <section class="metrics" aria-label="Resumen de documentos">
+        <article class="metric-card"><div class="metric-top"><span>ESTE MES</span><span class="metric-icon mint"><i data-lucide="file-check-2"></i></span></div><div class="metric-bottom"><strong id="monthCount">00</strong><span>documentos creados <span class="metric-note">en tu espacio</span></span></div></article>
+        <article class="metric-card"><div class="metric-top"><span>PLANTILLAS</span><span class="metric-icon blue"><i data-lucide="files"></i></span></div><div class="metric-bottom"><strong id="templateCount">00</strong><span>plantillas configuradas <span class="metric-note">en tu espacio</span></span></div></article>
+        <article class="metric-card"><div class="metric-top"><span>PENDIENTES</span><span class="metric-icon amber"><i data-lucide="clock-3"></i></span></div><div class="metric-bottom"><strong>—</strong><span>nada por revisar <span class="metric-note">todo en orden</span></span></div></article>
+      </section>
+
+      <section class="template-section" id="templateSection"><div class="section-head"><div><h2>Plantillas disponibles</h2><span>Elige un modelo para comenzar un documento.</span></div></div>
+        <div class="template-grid" id="templateGrid"></div>
+      </section>
+
+      <section class="recent-section" id="recentSection"><div class="section-head"><div><h2>Actividad reciente</h2><span>Los documentos generados desde tus plantillas aparecerán aquí.</span></div></div><div class="table-wrap"><table><thead><tr><th>DOCUMENTO</th><th>COLABORADOR</th><th>FECHA</th><th>ESTADO</th><th></th></tr></thead><tbody id="recentRows"></tbody></table><div class="empty-state" id="emptyState"><div class="empty-icon"><i data-lucide="files"></i></div><strong>Sin documentos recientes</strong><span>Aún no se han generado documentos.</span></div></div></section>
+      <footer class="main-footer"><span>PPE memo <span>Documentación con intención.</span></span><span>Hecho para equipos que cuidan los detalles <i data-lucide="heart"></i></span></footer>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden><section class="document-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><header class="modal-header"><div><div class="modal-kicker"><span class="modal-kicker-icon"><i data-lucide="file-pen-line"></i></span> NUEVO DOCUMENTO</div><h2 id="modalTitle">Nota de crédito por consumo duplicado</h2><p>Completa los datos de la factura; los importes se calculan automáticamente.</p></div><button class="icon-button" id="closeModal" aria-label="Cerrar"><i data-lucide="x"></i></button></header><div class="modal-progress"><span class="progress-step active"><span>01</span> Datos</span><span class="progress-line"></span><span class="progress-step"><span>02</span> Revisión</span></div><form id="documentForm" novalidate><div class="form-grid" id="formFields"></div><div class="calculation-panel"><div class="calc-heading"><span class="calc-icon"><i data-lucide="sigma"></i></span><span><strong>Desglose del cálculo</strong><small>Los importes se actualizan al completar los consumos.</small></span><span class="calc-live"><span></span> EN VIVO</span></div><div id="calculationResults"></div></div><div class="form-error" id="formError" role="alert"></div><div class="form-actions"><button type="button" class="button button-quiet" id="cancelModal">Cancelar</button><button type="submit" class="button button-primary">Revisar memorándum <i data-lucide="arrow-right"></i></button></div></form></section></div>
+  <div class="preview-backdrop" id="previewBackdrop" hidden><section class="preview-modal" role="dialog" aria-modal="true" aria-labelledby="previewTitle"><div class="preview-toolbar"><div><span class="preview-kicker"><i data-lucide="scan-eye"></i> VISTA PREVIA</span><span id="previewTitle">Memorándum listo para revisar</span></div><div><button class="button button-outline" id="editMemoText" type="button">Editar contenido</button><button class="button button-outline" id="editDocument"><i data-lucide="pencil"></i> Editar datos</button><button class="button button-outline" id="downloadDocx"><i data-lucide="file-down"></i> Word</button><button class="button button-primary" id="printDocument"><i data-lucide="printer"></i> Imprimir</button><button class="icon-button" id="closePreview" aria-label="Cerrar vista previa"><i data-lucide="x"></i></button></div></div><article class="memo-page" id="memoPage"></article></section></div>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>
