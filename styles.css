@@ -28,3 +28,5 @@ body{font-size:15px;color:#171b18}.workspace-label,.breadcrumb,.side-caption,.me
 
 .source-attachments-final{font:12px/1.85 Arial,sans-serif;text-align:justify;margin:16px 0;font-weight:600}@media print{.source-attachments-final{font:15px/1.5 Arial,sans-serif!important;margin:8px 0!important}}
 .previous-month-list{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;align-items:end}.previous-month-field{grid-column:1}.remove-previous-month{align-self:center;color:#333;border:1px solid #aaa}.add-previous-month{justify-self:start;margin:0 0 8px}.previous-month-list .input-wrap{min-height:38px}
+
+.previous-month-entry{grid-column:1 / -1;display:flex;align-items:end;gap:10px}.previous-month-entry .field{flex:1;min-width:0}.previous-billed-label{display:flex;align-items:center;gap:6px;min-height:38px;color:#111;font-size:14px;white-space:nowrap}.previous-billed-label input{width:18px;height:18px;accent-color:#315f4c}.previous-month-entry .remove-previous-month{height:38px;width:32px}
